@@ -61,7 +61,7 @@ const {token,setToken,setUsers} = useLoginSession()
 
 
   useEffect(() => {
-    if (token) router.push("/kitchen-panel");
+    if (token) router.push("/kitchen-order-display");
   }, [token, router]);
   
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -86,7 +86,7 @@ const {token,setToken,setUsers} = useLoginSession()
 setToken(res?.token)
 setUsers([res?.user])
       if (res && res?.status === "SUCCESS") {
-        router.push("/kitchen-panel");
+        router.push("/kitchen-order-display");
       } else {
         console.log("Login failed:", res);
          toast.error("Invalid Credentials Try Again!")
@@ -114,7 +114,7 @@ setUsers([res?.user])
         />
 
        <TypingAnimation
-  words={["DigiSales"]}
+  words={["Digi Kitchen Display"]}
   className="text-[#c9184a] text-2xl z-10 font-semibold"
   blinkCursor
   startOnView={false}  // ← THIS FIXES IT IMMEDIATELY
