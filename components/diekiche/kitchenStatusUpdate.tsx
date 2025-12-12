@@ -42,8 +42,16 @@ export default function KitchenStatus() {
   const [sessions, setSessions] = useState<SessionType[]>([]);
   const [filteredSessions, setFilteredSessions] = useState<SessionType[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
+  const [startDate, setStartDate] = useState(()=>{
+   
+     const today = new Date()
+    return today.toISOString().split("T")[0]
+  });
+  const [endDate, setEndDate] = useState(()=>{
+   
+     const today = new Date()
+    return today.toISOString().split("T")[0]
+  });
   const [sortBy, setSortBy] = useState<"asc" | "desc">("desc");
 
   // Orders
